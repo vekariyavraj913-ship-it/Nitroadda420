@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NITRO ADDA — Official Digital Storefront</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Orbitron', 'sans-serif'],
+          },
+          colors: {
+            discord: {
+              bg: '#1e1f22',
+              card: '#2b2d31',
+              hover: '#35373c',
+              blurple: '#5865F2',
+              blurpleHover: '#4752C4',
+              green: '#23a559',
+              red: '#da373c',
+              yellow: '#f0b232',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #141517;
+      color: #f2f3f5;
+      background-image: radial-gradient(circle at 15% 15%, rgba(88, 101, 242, 0.12) 0%, transparent 40%),
+                        radial-gradient(circle at 85% 80%, rgba(235, 69, 158, 0.10) 0%, transparent 40%);
+      min-height: 100vh;
+    }
+    .glass-panel {
+      background: rgba(43, 45, 49, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .neon-border {
+      box-shadow: 0 0 20px rgba(88, 101, 242, 0.25);
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #1e1f22; }
+    ::-webkit-scrollbar-thumb { background: #4e5058; border-radius: 3px; }
+  </style>
+</head>
+<body class="antialiased selection:bg-discord-blurple selection:text-white">
+
+  <!-- Top Navbar -->
+  <header class="sticky top-0 z-40 glass-panel border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand + Owner -->
+      <div class="flex items-center gap-3 min-w-0">
+        <img id="navStoreLogo" src="https://cdn-icons-png.flaticon.com/512/5968/5968756.png" alt="Logo" class="w-10 h-10 rounded-xl object-cover border border-discord-blurple/50 shadow-md shrink-0 bg-discord-bg" />
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 id="navStoreName" class="font-display font-extrabold text-lg sm:text-xl tracking-wider text-white truncate">NITRO ADDA</h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">VERIFIED</span>
+          </div>
+          <p class="text-[11px] text-gray-400 truncate">Owner: <span id="navOwnerName" class="text-indigo-400 font-semibold">MAXX420</span></p>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <a id="navDiscordLink" href="https://discord.com/channels/1412823195278381056/1414619620312219719" target="_blank" class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#5865F2]/20 hover:bg-[#5865F2]/30 text-[#949cf7] text-xs font-semibold border border-[#5865F2]/40 transition">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg>
+          Discord Server
+        </a>
+
+        <!-- Cart Button -->
+        <button type="button" onclick="openCartDrawer()" class="relative inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-discord-card hover:bg-discord-hover border border-white/10 text-sm font-semibold transition cursor-pointer">
+          <span>🛒</span>
+          <span class="hidden sm:inline">Cart</span>
+          <span id="cartCountBadge" class="px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-discord-blurple text-white">0</span>
+        </button>
+
+        <!-- Admin Button -->
+        <button type="button" onclick="openAdminAuth()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/40 text-xs sm:text-sm font-semibold transition cursor-pointer">
+          <span>🔐</span>
+          <span>Admin</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Products Grid (ABOVE HERO BANNER AS REQUESTED) -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-4">
+    <div class="flex items-center justify-between mb-5">
+      <h3 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+        <span>🔥</span> Available Products
+      </h3>
+      <span id="productCountLabel" class="text-xs text-gray-400">Loading products...</span>
+    </div>
+
+    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Products injected dynamically -->
+    </div>
+  </main>
+
+  <!-- Hero / Info Banner (MOVED BELOW PRODUCTS & PUBLIC PROMO CODE REMOVED) -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-6">
+    <div class="glass-panel rounded-2xl p-6 sm:p-8 neon-border relative overflow-hidden">
+      <div class="max-w-2xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-discord-blurple/20 border border-discord-blurple/40 text-xs font-semibold text-indigo-300 mb-3">
+          ⚡ Instant Delivery • 24/7 Automated Ticket & Webhook Support
+        </div>
+        <h2 class="font-display text-2xl sm:text-3xl font-black text-white tracking-tight mb-2">
+          Premium Discord Nitro & Server Boosts
+        </h2>
+        <p class="text-gray-300 text-sm sm:text-base">
+          Apna product select karein, Gmail dalein, UPI QR se pay karein aur payment proof screenshot upload karke turant Discord ticket par delivery payein.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 mt-6 border-t border-white/10 text-center sm:flex sm:items-center sm:justify-between text-xs text-gray-400">
+    <p>© 2026 <span id="footerStoreName" class="text-white font-semibold">NITRO ADDA</span>. All rights reserved.</p>
+    <p class="mt-2 sm:mt-0">Managed & Owned by <span id="footerOwnerName" class="text-indigo-400 font-bold">MAXX420</span> • Instant Discord Delivery</p>
+  </footer>
+
+  <!-- ==================== SLIDE-OUT PENDING CART DRAWER ==================== -->
+  <div id="cartDrawerBackdrop" onclick="closeCartDrawer()" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-[#1e1f22] border-l border-white/10 z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-white/10 flex items-center justify-between">
+      <div>
+        <h3 class="font-bold text-lg text-white">🛒 Pending Order Cart</h3>
+        <p class="text-xs text-gray-400">Manage items ya remove karein</p>
+      </div>
+      <button type="button" onclick="closeCartDrawer()" class="p-2 rounded-lg bg-discord-card hover:bg-discord-hover text-gray-300">✕</button>
+    </div>
+
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+    <!-- Coupon Box inside Cart -->
+    <div class="p-4 bg-discord-card/70 border-t border-white/10 space-y-3">
+      <div>
+        <label class="block text-xs font-semibold text-gray-300 mb-1">🎟️ Discount Coupon Code</label>
+        <div class="flex gap-2">
+          <input id="cartCouponInput" type="text" placeholder="Paste coupon code..." class="flex-1 px-3 py-2 rounded-lg bg-[#141517] border border-white/15 text-sm text-white uppercase focus:outline-none focus:border-discord-blurple" />
+          <button type="button" onclick="applyCartCoupon()" class="px-4 py-2 rounded-lg bg-discord-blurple hover:bg-discord-blurpleHover text-xs font-bold text-white transition">Apply</button>
+        </div>
+        <p id="cartCouponStatus" class="text-[11px] mt-1 text-gray-400"></p>
+      </div>
+
+      <div class="space-y-1 text-sm border-t border-white/10 pt-3">
+        <div class="flex justify-between text-gray-400">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">₹0</span>
+        </div>
+        <div class="flex justify-between text-emerald-400">
+          <span>Coupon Discount</span>
+          <span id="cartDiscount">-₹0</span>
+        </div>
+        <div class="flex justify-between text-base font-bold text-white pt-1">
+          <span>Total Payable</span>
+          <span id="cartFinalTotal">₹0</span>
+        </div>
+      </div>
+
+      <div class="flex gap-2 pt-1">
+        <button type="button" onclick="clearCart()" class="px-3 py-2.5 rounded-xl bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/30 text-xs font-bold transition">Clear All</button>
+        <button type="button" onclick="proceedCartToCheckout()" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold shadow-lg transition">Checkout All →</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== 4-STEP CHECKOUT MODAL ==================== -->
+  <div id="checkoutModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-[#1e1f22] border border-white/15 rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl">
+      <!-- Header -->
+      <div class="px-6 py-4 bg-discord-card border-b border-white/10 flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-white text-base sm:text-lg" id="checkoutTitle">Complete Your Order</h3>
+          <p class="text-xs text-gray-400" id="checkoutStepSubtitle">Step 1 of 4 • Quantity & Discount</p>
+        </div>
+        <button type="button" onclick="closeCheckoutModal()" class="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-gray-300">✕</button>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full bg-gray-800 h-1.5">
+        <div id="checkoutProgressBar" class="bg-discord-blurple h-1.5 transition-all duration-300" style="width: 25%"></div>
+      </div>
+
+      <div class="p-6 max-h-[80vh] overflow-y-auto">
+        <!-- STEP 1: Quantity & Coupon -->
+        <div id="checkoutStep1" class="space-y-4">
+          <div id="checkoutItemsPreview" class="p-3.5 rounded-xl bg-discord-card border border-white/10 space-y-2"></div>
+
+          <!-- Single item quantity selector -->
+          <div id="directQtyBox" class="p-4 rounded-xl bg-discord-card/60 border border-white/10">
+            <label class="block text-xs font-semibold text-gray-300 mb-2">Kitna ID / Quantity chahiye?</label>
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="changeDirectQty(-1)" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 font-bold text-lg">-</button>
+                <input id="directQtyInput" type="number" min="1" max="100" value="1" oninput="updateCheckoutTotals()" class="w-16 text-center py-1.5 rounded-lg bg-[#141517] border border-white/15 font-bold text-white" />
+                <button type="button" onclick="changeDirectQty(1)" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 font-bold text-lg">+</button>
+              </div>
+              <div class="flex gap-1.5">
+                <button type="button" onclick="setDirectQty(1)" class="px-2.5 py-1 rounded bg-white/10 hover:bg-discord-blurple text-xs font-semibold">1</button>
+                <button type="button" onclick="setDirectQty(2)" class="px-2.5 py-1 rounded bg-white/10 hover:bg-discord-blurple text-xs font-semibold">2</button>
+                <button type="button" onclick="setDirectQty(5)" class="px-2.5 py-1 rounded bg-white/10 hover:bg-discord-blurple text-xs font-semibold">5</button>
+                <button type="button" onclick="setDirectQty(10)" class="px-2.5 py-1 rounded bg-white/10 hover:bg-discord-blurple text-xs font-semibold">10</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Coupon Input -->
+          <div class="p-4 rounded-xl bg-discord-card/60 border border-white/10">
+            <label class="block text-xs font-semibold text-gray-300 mb-1.5">🎟️ Apply Discount Coupon (Optional)</label>
+            <div class="flex gap-2">
+              <input id="checkoutCouponInput" type="text" placeholder="Paste your coupon code..." class="flex-1 px-3 py-2 rounded-lg bg-[#141517] border border-white/15 text-sm text-white uppercase focus:outline-none focus:border-discord-blurple" />
+              <button type="button" onclick="applyCheckoutCoupon()" class="px-4 py-2 rounded-lg bg-discord-blurple hover:bg-discord-blurpleHover text-xs font-bold text-white">Apply</button>
+            </div>
+            <p id="checkoutCouponMsg" class="text-xs mt-1.5 text-gray-400"></p>
+          </div>
+
+          <!-- Price Summary -->
+          <div class="p-4 rounded-xl bg-[#141517] border border-white/10 space-y-1.5 text-sm">
+            <div class="flex justify-between text-gray-400">
+              <span>Original Price</span>
+              <span id="coOriginalPrice">₹0</span>
+            </div>
+            <div class="flex justify-between text-emerald-400">
+              <span>Coupon Discount</span>
+              <span id="coDiscountPrice">-₹0</span>
+            </div>
+            <div class="flex justify-between text-lg font-extrabold text-white border-t border-white/10 pt-2">
+              <span>Final Amount</span>
+              <span id="coFinalPrice" class="text-emerald-400">₹0</span>
+            </div>
+          </div>
+
+          <button type="button" onclick="goToCheckoutStep(2)" class="w-full py-3 rounded-xl bg-discord-blurple hover:bg-discord-blurpleHover text-white font-bold text-sm transition">
+            Next: Enter Gmail Address →
+          </button>
+        </div>
+
+        <!-- STEP 2: Strict Gmail Validation -->
+        <div id="checkoutStep2" class="space-y-4 hidden">
+          <div class="p-4 rounded-xl bg-discord-card border border-white/10">
+            <label class="block text-sm font-bold text-white mb-1">📧 Apna Valid Gmail Address Dalein</label>
+            <p class="text-xs text-gray-400 mb-3">Sirf <code class="text-indigo-400">@gmail.com</code> format hi accept hoga. Isi Gmail par aapki ID deliver hogi.</p>
+            <input id="customerGmailInput" type="email" placeholder="example@gmail.com" oninput="validateGmailLive()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#141517] border border-white/15 text-sm text-white focus:outline-none focus:border-discord-blurple" />
+            <p id="gmailValidationMsg" class="text-xs mt-2 text-rose-400 hidden">❌ Please enter a valid @gmail.com address (e.g. yourname@gmail.com)</p>
+          </div>
+
+          <div class="flex gap-3">
+            <button type="button" onclick="goToCheckoutStep(1)" class="px-4 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-sm font-semibold">← Back</button>
+            <button type="button" id="toStep3Btn" onclick="validateAndGoStep3()" class="flex-1 py-3 rounded-xl bg-discord-blurple hover:bg-discord-blurpleHover text-white font-bold text-sm transition">
+              Continue to UPI Payment →
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 3: UPI QR & Payment Proof Screenshot -->
+        <div id="checkoutStep3" class="space-y-4 hidden">
+          <div class="p-4 rounded-xl bg-discord-card border border-white/10 text-center space-y-3">
+            <p class="text-xs font-semibold text-amber-300 uppercase tracking-wider">Scan QR or Pay on UPI ID</p>
+            <div class="bg-white p-3 rounded-xl inline-block mx-auto shadow-lg">
+              <img id="displayUpiQr" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=nitroadda@upi&pn=NITRO%20ADDA" alt="UPI QR" class="w-44 h-44 object-contain" />
+            </div>
+            <div class="flex items-center justify-center gap-2 bg-[#141517] px-3 py-2 rounded-lg border border-white/10 max-w-xs mx-auto">
+              <span id="displayUpiId" class="text-sm font-mono font-bold text-emerald-400 select-all">nitroadda@upi</span>
+              <button type="button" onclick="copyUpiId()" class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 text-[11px] font-semibold">Copy</button>
+            </div>
+            <p class="text-sm font-bold text-white">Payable Amount: <span id="step3PayableAmount" class="text-emerald-400 text-lg">₹0</span></p>
+          </div>
+
+          <!-- Upload Payment Screenshot -->
+          <div class="p-4 rounded-xl bg-discord-card border border-white/10 space-y-2">
+            <label class="block text-xs font-bold text-white">📸 Upload Payment Proof Screenshot (Required)</label>
+            <input id="paymentProofInput" type="file" accept="image/*" onchange="previewPaymentProof(event)" class="w-full text-xs text-gray-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-discord-blurple file:text-white hover:file:bg-discord-blurpleHover cursor-pointer" />
+            <div id="proofPreviewBox" class="hidden mt-2">
+              <img id="proofPreviewImg" src="" alt="Proof Preview" class="max-h-40 rounded-lg border border-white/20 mx-auto" />
+            </div>
+          </div>
+
+          <div class="flex gap-3">
+            <button type="button" onclick="goToCheckoutStep(2)" class="px-4 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-sm font-semibold">← Back</button>
+            <button type="button" id="submitOrderBtn" onclick="submitFinalOrder()" class="flex-1 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg transition">
+              Submit Payment & Generate Ticket 🚀
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 4: Success + Auto Discord Ticket -->
+        <div id="checkoutStep4" class="space-y-4 hidden text-center">
+          <div class="w-14 h-14 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center text-2xl mx-auto">✅</div>
+          <div>
+            <h4 class="text-lg font-extrabold text-white">Order Submitted Successfully!</h4>
+            <p class="text-xs text-gray-400 mt-1">Aapka payment proof & Gmail admin ke Discord webhook par bhej diya gaya hai.</p>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-[#141517] border border-white/10 text-left text-xs font-mono text-gray-300 space-y-1" id="ticketSummaryBox"></div>
+
+          <div class="space-y-2 pt-2">
+            <button type="button" onclick="copyTicketSummary()" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-bold transition">
+              📋 Copy Ticket Details
+            </button>
+            <a id="openDiscordTicketBtn" href="https://discord.com/channels/1412823195278381056/1414619620312219719" target="_blank" class="block w-full py-3 rounded-xl bg-discord-blurple hover:bg-discord-blurpleHover text-white font-b
